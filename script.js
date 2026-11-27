@@ -1,9 +1,29 @@
+// Content saved from the admin view (see admin.js). A draft kept in this browser
+// wins over the published content.js when it is newer.
+const contentPath = document.body.dataset.contentPath || "content.js";
+const draftStorageKey = `portfolio-draft:${contentPath}`;
+const publishedContent = window.PORTFOLIO_CONTENT || null;
+let draftContent = null;
+try {
+  draftContent = JSON.parse(window.localStorage.getItem(draftStorageKey));
+} catch (error) {
+  draftContent = null;
+}
+const savedContent =
+  draftContent && (!publishedContent || (draftContent.savedAt || 0) >= (publishedContent.savedAt || 0))
+    ? draftContent
+    : publishedContent;
+
+if (savedContent?.html) {
+  document.querySelector(".page-shell").innerHTML = savedContent.html;
+}
+
 const spotlight = document.querySelector(".spotlight");
 const counters = document.querySelectorAll("[data-count]");
-const chips = document.querySelectorAll(".chip");
-const cards = document.querySelectorAll(".timeline-card");
+const getChips = () => document.querySelectorAll(".chip");
+const getCards = () => document.querySelectorAll(".timeline-card");
 const reveals = document.querySelectorAll(".section, .timeline-card, .credential-card");
-const skillNodes = document.querySelectorAll(".node[data-skill]");
+const getSkillNodes = () => document.querySelectorAll(".node[data-skill]");
 const skillTitle = document.querySelector(".skill-inspector-title");
 const skillCopy = document.querySelector(".skill-inspector-copy");
 const skillExperienceList = document.querySelector("#skill-experience-list");
@@ -38,7 +58,8 @@ const uiText = {
     theme_dark: "Dark",
     hero_eyebrow: "Profile",
     hero_lede:
-      "With hands-on experience at Oracle, I work across Gen AI, data engineering, analytics, and software delivery, with work spanning SDK development, ETL workflows, reporting, and data-driven products. I also started my PhD at INPT on March 30, 2026.",
+      "Digital Engineer at OCP Group, with prior hands-on experience at Oracle. I work across Gen AI, data engineering, analytics, and software delivery, with work spanning RAG assistants, SDK development, ETL workflows, reporting, and data-driven products. I also started my PhD at INPT on March 30, 2026.",
+    proof_ocp: "Digital Engineer at OCP Group",
     proof_oracle: "Oracle experience",
     proof_phd: "PhD at INPT",
     proof_genai: "Gen AI and data engineering",
@@ -67,10 +88,21 @@ const uiText = {
     filter_analytics: "Data Analytics",
     filter_genai: "Gen AI",
     location_casablanca: "Casablanca, Morocco",
+    location_benguerir: "Benguerir, Morocco",
+    exp_ocp_title: "Digital Engineer",
+    exp_ocp_date: "Since Apr 2026",
+    exp_ocp_desc:
+      "Contributing to the digitalization of internal processes through the design of data-driven solutions and applications.",
+    exp_ocp_b1:
+      "Developing and deploying an AI-powered RAG assistant for document search and analysis of industrial maintenance histories.",
+    exp_ocp_b2:
+      "Taking part in the management and supervision of data centers and network infrastructure, and in IT systems administration.",
+    exp_ocp_b3:
+      "Coordinating and following up projects with subcontractors, with project and team management responsibilities.",
     exp_oracle_title: "Software Engineer • Gen AI SDK Development",
     exp_oracle_date: "Dec 2025 – Apr 2026",
     exp_oracle_desc:
-      "Collaborating on the development, optimization, and maintenance of an internal Gen AI SDK, with a focus on robustness, scale, and measurable quality.",
+      "Collaborated on the development, optimization, and maintenance of an internal Gen AI SDK, with a focus on robustness, scale, and measurable quality.",
     exp_oracle_b1: "Extended SDK capabilities with new features and tooling.",
     exp_oracle_b2: "Improved performance, reliability, and technical support workflows.",
     exp_oracle_b3: "Ran benchmarks and comparative tests around RAG and NL2SQL scenarios.",
@@ -105,11 +137,11 @@ const uiText = {
     skill_list_projects: "Projects",
     what_i_work_on: "What I work on",
     strength_1_title: "Gen AI Engineering",
-    strength_1_desc: "SDK work, RAG experiments, NL2SQL evaluation, and applied LLM workflows.",
+    strength_1_desc: "SDK work, RAG assistants, NL2SQL evaluation, and applied LLM workflows.",
     strength_2_title: "Data Engineering",
     strength_2_desc: "ETL pipelines, data transformation, workflow design, and automation.",
     strength_3_title: "Analytics",
-    strength_3_desc: "Reporting, KPI tracking, business analysis, and decision-support data.",
+    strength_3_desc: "Reporting, Power BI dashboards, KPI tracking, and decision-support data.",
     strength_4_title: "Software Delivery",
     strength_4_desc: "Python applications, web products, debugging, and production-oriented development.",
     section_personal_projects: "Personal Projects",
@@ -170,7 +202,8 @@ const uiText = {
     theme_dark: "Sombre",
     hero_eyebrow: "Profil",
     hero_lede:
-      "Avec une expérience concrète chez Oracle, je travaille sur la Gen AI, la data engineering, l'analytics et le développement logiciel, avec des missions autour du développement de SDK, des workflows ETL, du reporting et de produits guidés par la donnée. J'ai aussi commencé mon doctorat à l'INPT le 30 mars 2026.",
+      "Digital Engineer chez OCP Group, après une expérience concrète chez Oracle. Je travaille sur la Gen AI, la data engineering, l'analytics et le développement logiciel, avec des missions autour d'assistants RAG, du développement de SDK, des workflows ETL, du reporting et de produits guidés par la donnée. J'ai aussi commencé mon doctorat à l'INPT le 30 mars 2026.",
+    proof_ocp: "Digital Engineer chez OCP Group",
     proof_oracle: "Expérience Oracle",
     proof_phd: "Doctorat à l'INPT",
     proof_genai: "Gen AI et data engineering",
@@ -199,10 +232,21 @@ const uiText = {
     filter_analytics: "Analyse de données",
     filter_genai: "Gen AI",
     location_casablanca: "Casablanca, Maroc",
+    location_benguerir: "Benguerir, Maroc",
+    exp_ocp_title: "Digital Engineer",
+    exp_ocp_date: "Depuis avril 2026",
+    exp_ocp_desc:
+      "Je contribue à la digitalisation des processus internes à travers la conception de solutions et d'applications basées sur les données.",
+    exp_ocp_b1:
+      "Développement et déploiement d'un assistant IA (RAG) pour la recherche documentaire et l'analyse des historiques de maintenance industrielle.",
+    exp_ocp_b2:
+      "Participation à la gestion et à la supervision des centres de données et de l'infrastructure réseau, ainsi qu'à l'administration des systèmes informatiques.",
+    exp_ocp_b3:
+      "Coordination et suivi des projets avec des sous-traitants, avec des responsabilités de gestion de projet et d'équipe.",
     exp_oracle_title: "Software Engineer • Développement de SDK Gen AI",
     exp_oracle_date: "Déc 2025 – Avr 2026",
     exp_oracle_desc:
-      "Je contribue au développement, à l'optimisation et à la maintenance d'un SDK Gen AI interne, avec un vrai focus sur la robustesse, le passage à l'échelle et la qualité mesurable.",
+      "J'ai contribué au développement, à l'optimisation et à la maintenance d'un SDK Gen AI interne, avec un vrai focus sur la robustesse, le passage à l'échelle et la qualité mesurable.",
     exp_oracle_b1: "Extension des capacités du SDK avec de nouvelles fonctionnalités et des outils complémentaires.",
     exp_oracle_b2: "Amélioration des performances, de la fiabilité et des workflows de support technique.",
     exp_oracle_b3: "Réalisation de benchmarks et de tests comparatifs autour de scénarios RAG et NL2SQL.",
@@ -237,11 +281,11 @@ const uiText = {
     skill_list_projects: "Projets",
     what_i_work_on: "Ce sur quoi je travaille",
     strength_1_title: "Ingénierie Gen AI",
-    strength_1_desc: "Développement de SDK, expérimentation RAG, évaluation NL2SQL et workflows appliqués autour des LLM.",
+    strength_1_desc: "Développement de SDK, assistants RAG, évaluation NL2SQL et workflows appliqués autour des LLM.",
     strength_2_title: "Ingénierie data",
     strength_2_desc: "Pipelines ETL, transformation de données, conception de workflows et automatisation.",
     strength_3_title: "Analytics",
-    strength_3_desc: "Reporting, suivi des KPI, analyse métier et données d'aide à la décision.",
+    strength_3_desc: "Reporting, tableaux de bord Power BI, suivi des KPI et données d'aide à la décision.",
     strength_4_title: "Livraison logicielle",
     strength_4_desc: "Applications Python, produits web, débogage et développement orienté production.",
     section_personal_projects: "Projets personnels",
@@ -324,8 +368,23 @@ const skillMap = {
     },
     rag: {
       title: "RAG",
-      copy: "Used in benchmarking and evaluation work around Gen AI systems.",
-      experience: [{ label: "Oracle • Gen AI SDK Development", href: "#experience-oracle" }],
+      copy: "Used to build a document-search assistant at OCP and in benchmarking work around Gen AI systems at Oracle.",
+      experience: [
+        { label: "OCP Group • Digital Engineer", href: "#experience-ocp" },
+        { label: "Oracle • Gen AI SDK Development", href: "#experience-oracle" },
+      ],
+      projects: [],
+    },
+    docker: {
+      title: "Docker",
+      copy: "Used to package and deploy data and AI services.",
+      experience: [{ label: "OCP Group • Digital Engineer", href: "#experience-ocp" }],
+      projects: [{ label: "News Streaming Analysis", href: "#project-news-streaming-analysis" }],
+    },
+    powerbi: {
+      title: "Power BI",
+      copy: "Used for dashboards and reporting in process digitalization work.",
+      experience: [{ label: "OCP Group • Digital Engineer", href: "#experience-ocp" }],
       projects: [],
     },
     langchain: {
@@ -343,7 +402,7 @@ const skillMap = {
     n8n: {
       title: "n8n",
       copy: "Part of my automation-oriented toolkit for faster workflows and orchestration.",
-      experience: [],
+      experience: [{ label: "OCP Group • Digital Engineer", href: "#experience-ocp" }],
       projects: [],
     },
     datastage: {
@@ -389,8 +448,23 @@ const skillMap = {
     },
     rag: {
       title: "RAG",
-      copy: "Je l'utilise dans les benchmarks et les évaluations autour des systèmes Gen AI.",
-      experience: [{ label: "Oracle • Développement de SDK Gen AI", href: "#experience-oracle" }],
+      copy: "Je l'utilise pour un assistant de recherche documentaire chez OCP et dans les benchmarks autour des systèmes Gen AI chez Oracle.",
+      experience: [
+        { label: "OCP Group • Digital Engineer", href: "#experience-ocp" },
+        { label: "Oracle • Développement de SDK Gen AI", href: "#experience-oracle" },
+      ],
+      projects: [],
+    },
+    docker: {
+      title: "Docker",
+      copy: "Je l'utilise pour packager et déployer des services data et IA.",
+      experience: [{ label: "OCP Group • Digital Engineer", href: "#experience-ocp" }],
+      projects: [{ label: "News Streaming Analysis", href: "#project-news-streaming-analysis" }],
+    },
+    powerbi: {
+      title: "Power BI",
+      copy: "Je l'utilise pour les tableaux de bord et le reporting dans la digitalisation des processus.",
+      experience: [{ label: "OCP Group • Digital Engineer", href: "#experience-ocp" }],
       projects: [],
     },
     langchain: {
@@ -408,7 +482,7 @@ const skillMap = {
     n8n: {
       title: "n8n",
       copy: "Il fait partie de mon outillage orienté automatisation et orchestration.",
-      experience: [],
+      experience: [{ label: "OCP Group • Digital Engineer", href: "#experience-ocp" }],
       projects: [],
     },
     datastage: {
@@ -419,6 +493,11 @@ const skillMap = {
     },
   },
 };
+
+["en", "fr"].forEach((language) => {
+  Object.assign(uiText[language], savedContent?.i18n?.[language]);
+  Object.assign(skillMap[language], savedContent?.skills?.[language]);
+});
 
 const setActiveOptions = (options, selectedKey, datasetKey) => {
   options.forEach((option) => {
@@ -451,7 +530,7 @@ const setActiveSkill = (skillKey) => {
     return;
   }
 
-  skillNodes.forEach((node) => {
+  getSkillNodes().forEach((node) => {
     node.classList.toggle("is-active", node.dataset.skill === skillKey);
   });
 
@@ -506,10 +585,18 @@ const applyLanguage = (language) => {
     }
   });
 
-  if (activeSkillKey) {
+  document.querySelectorAll("[data-resume-en]").forEach((link) => {
+    const resume = language === "fr" ? link.dataset.resumeFr : link.dataset.resumeEn;
+    if (resume) {
+      link.setAttribute("href", resume);
+    }
+  });
+
+  if (activeSkillKey && skillMap[language][activeSkillKey]) {
     setActiveSkill(activeSkillKey);
   } else {
-    skillNodes.forEach((node) => node.classList.remove("is-active"));
+    activeSkillKey = null;
+    getSkillNodes().forEach((node) => node.classList.remove("is-active"));
     if (skillTitle) {
       skillTitle.textContent = text.skill_touch;
     }
@@ -545,12 +632,17 @@ langOptions.forEach((option) => {
   option.addEventListener("click", () => applyLanguage(option.dataset.langChoice));
 });
 
-skillNodes.forEach((node) => {
-  const activate = () => setActiveSkill(node.dataset.skill);
-  node.addEventListener("mouseenter", activate);
-  node.addEventListener("focus", activate);
-  node.addEventListener("touchstart", activate, { passive: true });
-});
+// Delegated so items added from the admin view behave like the original ones.
+const activateSkillFromEvent = (event) => {
+  const node = event.target.closest?.(".node[data-skill]");
+  if (node && node.dataset.skill !== activeSkillKey) {
+    setActiveSkill(node.dataset.skill);
+  }
+};
+
+document.addEventListener("mouseover", activateSkillFromEvent);
+document.addEventListener("focusin", activateSkillFromEvent);
+document.addEventListener("touchstart", activateSkillFromEvent, { passive: true });
 
 document.addEventListener("pointermove", (event) => {
   const x = (event.clientX / window.innerWidth) * 100;
@@ -559,36 +651,45 @@ document.addEventListener("pointermove", (event) => {
   spotlight?.style.setProperty("--spot-y", `${y}%`);
 });
 
-chips.forEach((chip) => {
-  chip.addEventListener("click", () => {
-    chips.forEach((item) => item.classList.remove("active"));
-    chip.classList.add("active");
+const applyFilter = (chip) => {
+  getChips().forEach((item) => item.classList.remove("active"));
+  chip.classList.add("active");
 
-    const filter = chip.dataset.filter;
-    let firstVisible = null;
+  const filter = chip.dataset.filter;
+  let firstVisible = null;
 
-    cards.forEach((card) => {
-      const tags = card.dataset.tags ?? "";
-      const visible = filter === "all" || tags.includes(filter);
-      card.classList.toggle("is-hidden", !visible);
-      card.classList.remove("is-active");
+  getCards().forEach((card) => {
+    const tags = (card.dataset.tags ?? "").split(/\s+/);
+    const visible = filter === "all" || tags.includes(filter);
+    card.classList.toggle("is-hidden", !visible);
+    card.classList.remove("is-active");
 
-      if (visible && !firstVisible) {
-        firstVisible = card;
-      }
-    });
-
-    firstVisible?.classList.add("is-active");
+    if (visible && !firstVisible) {
+      firstVisible = card;
+    }
   });
+
+  firstVisible?.classList.add("is-active");
+};
+
+document.addEventListener("click", (event) => {
+  const chip = event.target.closest?.(".chip[data-filter]");
+  if (chip) {
+    applyFilter(chip);
+  }
 });
 
-document.querySelector(".chip.active")?.click();
+const initialChip = document.querySelector(".chip.active");
+if (initialChip) {
+  applyFilter(initialChip);
+}
 
-cards.forEach((card) => {
-  card.addEventListener("mouseenter", () => {
-    cards.forEach((item) => item.classList.remove("is-active"));
+document.addEventListener("mouseover", (event) => {
+  const card = event.target.closest?.(".timeline-card");
+  if (card && !card.classList.contains("is-active")) {
+    getCards().forEach((item) => item.classList.remove("is-active"));
     card.classList.add("is-active");
-  });
+  }
 });
 
 const revealObserver = new IntersectionObserver(

@@ -1262,6 +1262,193 @@ body[data-theme="light"] .skill-inspector {
   font-size: 0.88rem;
 }
 
+/* Admin view (admin.js) */
+.admin-link {
+  margin-top: 8px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.admin-link:hover,
+.admin-link:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+body.admin-mode {
+  padding-bottom: 150px;
+}
+
+body.admin-mode [contenteditable] {
+  cursor: text;
+  outline: 1px dashed transparent;
+  outline-offset: 3px;
+  border-radius: 4px;
+  min-width: 1ch;
+}
+
+body.admin-mode [contenteditable]:hover {
+  outline-color: rgba(42, 140, 255, 0.55);
+}
+
+body.admin-mode [contenteditable]:focus {
+  outline: 2px solid #2a8cff;
+}
+
+body.admin-mode .constellation .node {
+  cursor: grab;
+  touch-action: none;
+}
+
+.admin-bar,
+.admin-tools,
+.admin-dialog {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f2f6fc;
+}
+
+.admin-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #101c2e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.admin-bar[hidden],
+.admin-tools[hidden] {
+  display: none;
+}
+
+.admin-bar-info {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 320px;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+.admin-bar-info small {
+  color: #a9b8cc;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.admin-status {
+  color: #8fe9ff;
+}
+
+.admin-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-bar button,
+.admin-tools button,
+.admin-dialog button {
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.admin-bar button:hover,
+.admin-tools button:hover,
+.admin-dialog button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.admin-bar-actions button:first-child,
+.admin-dialog .admin-dialog-submit {
+  background: #2a8cff;
+  border-color: #2a8cff;
+  color: #fff;
+  font-weight: 600;
+}
+
+.admin-tools {
+  position: absolute;
+  z-index: 999;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #101c2e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.admin-tools button {
+  padding: 3px 8px;
+  font-size: 0.76rem;
+}
+
+.admin-tools button[hidden] {
+  display: none;
+}
+
+.admin-dialog {
+  width: min(340px, calc(100% - 32px));
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #101c2e;
+}
+
+.admin-dialog::backdrop {
+  background: rgba(4, 10, 20, 0.6);
+}
+
+.admin-dialog label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.admin-dialog input {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #0a1422;
+  color: inherit;
+  font: inherit;
+}
+
+.admin-dialog-error {
+  min-height: 1.3em;
+  margin: 8px 0;
+  color: #ff9f8a;
+  font-size: 0.84rem;
+}
+
+.admin-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .contact-card h2 {
   max-width: 18ch;
   margin-bottom: 0;

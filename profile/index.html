@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body data-theme="light">
+  <body data-theme="light" data-content-path="profile/content.js">
     <div class="page-shell">
       <div class="noise" aria-hidden="true"></div>
       <div class="spotlight" aria-hidden="true"></div>
@@ -42,13 +42,15 @@
           <section class="hero-copy glass">
             <p class="eyebrow" data-i18n="hero_eyebrow">Data Engineer • AI Engineer • Oracle Experience</p>
             <p class="lede" data-i18n="hero_lede">
-              With hands-on experience at Oracle, I work across Gen AI, data
-              engineering, analytics, and software delivery, with work spanning
-              SDK development, ETL workflows, reporting, and data-driven
-              products. I also started my PhD at INPT on March 30, 2026.
+              Digital Engineer at OCP Group, with prior hands-on experience at
+              Oracle. I work across Gen AI, data engineering, analytics, and
+              software delivery, with work spanning RAG assistants, SDK
+              development, ETL workflows, reporting, and data-driven products.
+              I also started my PhD at INPT on March 30, 2026.
             </p>
 
             <div class="proof-list" aria-label="Professional summary">
+              <span class="proof-chip" data-i18n="proof_ocp">Digital Engineer at OCP Group</span>
               <span class="proof-chip" data-i18n="proof_oracle">Oracle experience</span>
               <span class="proof-chip" data-i18n="proof_phd">PhD at INPT</span>
               <span class="proof-chip" data-i18n="proof_genai">Gen AI and data engineering</span>
@@ -86,7 +88,7 @@
             </div>
 
             <div class="cta-row">
-              <a class="button primary" href="assets/ABDELLAH_GOURANE_CV_mini.pdf" target="_blank" rel="noreferrer">
+              <a class="button primary" href="assets/Gourane_Abdellah_Resume_Sep_2026.pdf" data-resume-en="assets/Gourane_Abdellah_Resume_Sep_2026.pdf" data-resume-fr="assets/ABDELLAH_GOURANE_CV_Sep_2026.pdf" target="_blank" rel="noreferrer">
                 <span data-i18n="cta_resume">Open Resume</span>
               </a>
               <a class="button secondary" href="#experience"><span data-i18n="cta_experience">My Experience</span></a>
@@ -140,7 +142,7 @@
                 <span class="signal-label" data-i18n="signal_certifications">Certifications</span>
               </a>
               <a class="signal glass signal-link" href="#experience">
-                <span class="signal-value" data-count="4">0</span>
+                <span class="signal-value" data-count="5">0</span>
                 <span class="signal-label" data-i18n="signal_roles">Roles</span>
               </a>
               <a class="signal glass signal-link" href="#languages">
@@ -167,7 +169,36 @@
           </div>
 
           <div class="timeline">
-            <article class="timeline-card glass is-active" id="experience-oracle" data-tags="software genai">
+            <article class="timeline-card glass is-active" id="experience-ocp" data-tags="engineering genai">
+              <div class="timeline-top">
+                <div>
+                  <p class="timeline-company">
+                    <a href="https://www.ocpgroup.ma/" target="_blank" rel="noreferrer">OCP Group</a>
+                  </p>
+                  <h3><a href="https://www.ocpgroup.ma/" target="_blank" rel="noreferrer" data-i18n="exp_ocp_title">Digital Engineer</a></h3>
+                  <div class="role-tags">
+                    <span data-i18n="filter_engineering">Data Engineering</span>
+                    <span data-i18n="filter_genai">Gen AI</span>
+                  </div>
+                </div>
+                <div class="timeline-meta">
+                  <span data-i18n="location_benguerir">Benguerir, Morocco</span>
+                  <span data-i18n="exp_ocp_date">Since Apr 2026</span>
+                </div>
+              </div>
+              <p data-i18n="exp_ocp_desc">
+                Contributing to the digitalization of internal processes through
+                the design of data-driven solutions and applications.
+              </p>
+              <ul>
+                <li data-i18n="exp_ocp_b1">Developing and deploying an AI-powered RAG assistant for document search and analysis of industrial maintenance histories.</li>
+                <li data-i18n="exp_ocp_b2">Taking part in the management and supervision of data centers and network infrastructure, and in IT systems administration.</li>
+                <li data-i18n="exp_ocp_b3">Coordinating and following up projects with subcontractors, with project and team management responsibilities.</li>
+              </ul>
+              <p class="stack-line">Power BI • Docker • RAG • DCS • PowerApps • n8n</p>
+            </article>
+
+            <article class="timeline-card glass" id="experience-oracle" data-tags="software genai">
               <div class="timeline-top">
                 <div>
                   <p class="timeline-company">
@@ -185,7 +216,7 @@
                 </div>
               </div>
               <p data-i18n="exp_oracle_desc">
-                Collaborating on the development, optimization, and maintenance of
+                Collaborated on the development, optimization, and maintenance of
                 an internal Gen AI SDK, with a focus on robustness, scale, and
                 measurable quality.
               </p>
@@ -223,7 +254,7 @@
                 <li data-i18n="exp_netsuite_b2">Grouped and analyzed data to identify recurring candidates.</li>
                 <li data-i18n="exp_netsuite_b3">Improved detection performance and execution stability.</li>
               </ul>
-              <p class="stack-line">SuiteScript • NetSuite • Python • Java</p>
+              <p class="stack-line">SuiteScript • NetSuite • JavaScript • Python • Java</p>
             </article>
 
             <article class="timeline-card glass" id="experience-attijari" data-tags="analytics">
@@ -299,6 +330,8 @@
                 <button class="node" data-skill="django" style="--x: 78%; --y: 24%">Django</button>
                 <button class="node" data-skill="ml" style="--x: 28%; --y: 44%" data-i18n="skill_node_ml">Machine Learning</button>
                 <button class="node" data-skill="rag" style="--x: 68%; --y: 42%">RAG</button>
+                <button class="node" data-skill="docker" style="--x: 48%; --y: 57%">Docker</button>
+                <button class="node" data-skill="powerbi" style="--x: 84%; --y: 57%">Power BI</button>
                 <button class="node" data-skill="langchain" style="--x: 14%; --y: 68%">LangChain</button>
                 <button class="node" data-skill="langflow" style="--x: 38%; --y: 78%">LangFlow</button>
                 <button class="node" data-skill="n8n" style="--x: 58%; --y: 72%">n8n</button>
@@ -331,7 +364,7 @@
                 <div class="strength-card">
                   <span class="strength-index">01</span>
                   <h4 data-i18n="strength_1_title">Gen AI Engineering</h4>
-                  <p data-i18n="strength_1_desc">SDK work, RAG experiments, NL2SQL evaluation, and applied LLM workflows.</p>
+                  <p data-i18n="strength_1_desc">SDK work, RAG assistants, NL2SQL evaluation, and applied LLM workflows.</p>
                 </div>
                 <div class="strength-card">
                   <span class="strength-index">02</span>
@@ -341,7 +374,7 @@
                 <div class="strength-card">
                   <span class="strength-index">03</span>
                   <h4 data-i18n="strength_3_title">Analytics</h4>
-                  <p data-i18n="strength_3_desc">Reporting, KPI tracking, business analysis, and decision-support data.</p>
+                  <p data-i18n="strength_3_desc">Reporting, Power BI dashboards, KPI tracking, and decision-support data.</p>
                 </div>
                 <div class="strength-card">
                   <span class="strength-index">04</span>
@@ -547,9 +580,12 @@
 
       <footer class="site-footer">
         <p data-i18n="footer_copyright">© 2026 Abdellah Gourane</p>
+        <button class="admin-link" type="button">Admin</button>
       </footer>
     </div>
 
+    <script src="content.js"></script>
     <script src="script.js"></script>
+    <script src="admin.js"></script>
   </body>
 </html>

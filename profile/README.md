@@ -129,6 +129,30 @@ It also contains the bilingual text dictionary in the `uiText` object:
 
 If you add or rename any `data-i18n` key in `index.html`, you must also update both language objects in `script.js`.
 
+## Admin view (edit the site in the browser)
+
+Click **Admin** in the footer and enter the admin password. Then:
+
+- click any text to edit it (switch language to edit the other translation)
+- double-click a button or skill to rename it, drag skills to reposition them
+- click the photo to replace it
+- hover a block (card, bullet, certification, section, ...) to copy, move, relink, or delete it
+
+Edits are saved as a draft in your browser only. To make them live for visitors:
+
+- **Publish to GitHub** commits `content.js` to this repository. It asks once for a
+  GitHub token with "Contents: read and write" on this repo and keeps it in your browser.
+- or **Download content.js** and commit the file yourself.
+
+Notes:
+
+- The password is only a client-side gate (its hash is in `admin.js`). The real
+  protection is that nothing reaches visitors without write access to the repository.
+- Once `content.js` holds published content it replaces the page body from `index.html`.
+  To go back to what `index.html` contains, reset `content.js` to
+  `window.PORTFOLIO_CONTENT = null;`.
+- `admin.js` holds the admin logic; `REPO` at its top names the repository to publish to.
+
 ## Local preview
 
 Because this is a static site, you can preview it with a simple local server.
